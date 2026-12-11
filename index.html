@@ -48,6 +48,16 @@
   }
   .btn:hover { filter: brightness(1.06); }
   .btn:active { transform: scale(.98); }
+  .modal { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .55); }
+  .modal.open { display: flex; }
+  .modal .box { width: 100%; max-width: 360px; padding: 22px 20px 18px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 20px 60px rgba(0, 0, 0, .4); text-align: center; }
+  .modal h2 { margin: 0 0 8px; font-size: 19px; }
+  .modal p { margin: 0 0 18px; color: var(--dim); font-size: 14.5px; line-height: 1.55; }
+  .modal .btn { margin-top: 8px; font-size: 16px; padding: 13px 18px; box-shadow: none; }
+  .modal .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); font-weight: 600; }
+  .modal .btn.ghost:hover { border-color: var(--accent); }
+  .modal button.btn { border: 0; cursor: pointer; font-family: inherit; }
+  .modal button.btn.ghost { border: 1px solid var(--line); }
   .meta { margin: 12px 0 0; min-height: 21px; color: var(--dim); font-size: 13.5px; }
   .hint { margin: 18px 0 0; color: var(--faint); font-size: 12.5px; }
 
@@ -179,6 +189,15 @@
   </div>
   <noscript><p class="meta">Der Knopf führt auch ohne JavaScript direkt zur aktuellen Version bei GitHub.</p></noscript>
 </main>
+
+<div class="modal" id="hintModal" role="dialog" aria-modal="true" aria-labelledby="hintTitle" hidden>
+  <div class="box">
+    <h2 id="hintTitle">Kurz vor der Installation</h2>
+    <p>Der Download läuft. Damit Android die App installieren darf, musst du einmal „Installation aus unbekannten Quellen“ für deinen Browser erlauben. Android fragt dich meist von selbst.</p>
+    <a class="btn ghost" href="anleitung.html">Zeig mir wie</a>
+    <button class="btn" id="hintOk" type="button">Verstanden</button>
+  </div>
+</div>
 
 <footer>
   Schnurrfeld ist ein privates, nicht kommerzielles Hobbyprojekt. Diese Seite leitet nur auf den Download der Datei bei GitHub weiter.
@@ -548,6 +567,17 @@
     }
   })();
 })();
+
+  // Hinweis nach dem Druck auf den Download-Knopf (der Download läuft ganz normal weiter; es wird nichts gespeichert).
+  (function () {
+    var modal = document.getElementById("hintModal"), dl = document.getElementById("dl"), ok = document.getElementById("hintOk");
+    function open() { modal.hidden = false; modal.classList.add("open"); ok.focus(); }
+    function close() { modal.classList.remove("open"); modal.hidden = true; dl.focus(); }
+    dl.addEventListener("click", function () { setTimeout(open, 250); });
+    ok.addEventListener("click", close);
+    modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+  })();
 </script>
 </body>
 </html>

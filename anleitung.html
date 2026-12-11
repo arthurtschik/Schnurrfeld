@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F3EADB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Schnurrfeld installieren</title>
+<meta name="description" content="Kurze Anleitung: Installation aus unbekannten Quellen unter Android erlauben und Schnurrfeld installieren.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+  :root { --bg: #F3EADB; --surface: #FBF6EE; --line: #D9CAB3; --text: #2A2420; --dim: #6E6358; --faint: #8F8374; --accent: #E8846B; --accent-text: #2A0F07; --glow: rgba(232, 132, 107, .30); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121214; --surface: #1C1C20; --line: #2C2C31; --text: #E8E6E3; --dim: #A9A6A1; --faint: #7C7A76; --accent: #F09A82; --accent-text: #2A0F07; --glow: rgba(240, 154, 130, .16); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(120% 40% at 50% 0%, var(--glow), transparent 60%), var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 24px 20px 40px; }
+  main { max-width: 440px; margin: 0 auto; }
+  .head { display: flex; align-items: center; gap: 14px; margin: 8px 0 10px; }
+  .head img { width: 52px; height: 52px; border-radius: 14px; }
+  h1 { margin: 0; font-size: 25px; font-weight: 900; letter-spacing: -.5px; line-height: 1.2; }
+  .lead { margin: 0 0 22px; color: var(--dim); font-size: 15px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  li { counter-increment: s; position: relative; margin: 0 0 12px; padding: 14px 16px 14px 54px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 15px; }
+  li::before { content: counter(s); position: absolute; left: 14px; top: 13px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-text); font-weight: 800; text-align: center; line-height: 28px; }
+  li small { display: block; margin-top: 3px; color: var(--dim); font-size: 13px; }
+  .note { margin: 18px 0 22px; color: var(--faint); font-size: 13px; }
+  .back { display: block; padding: 14px 20px; border-radius: 16px; background: var(--accent); color: var(--accent-text); text-decoration: none; font-weight: 800; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <div class="head"><img alt="" src="assets/logo.svg"><h1>So installierst du Schnurrfeld</h1></div>
+  <p class="lead">Schnurrfeld kommt nicht aus dem Play Store. Deshalb fragt Android einmal nach, ob dein Browser Apps installieren darf. Das dauert eine halbe Minute.</p>
+  <ol>
+    <li><strong>Datei herunterladen</strong><small>Auf der Startseite „Hier downloaden“ tippen. Falls der Browser fragt, den Download bestätigen.</small></li>
+    <li><strong>Datei öffnen</strong><small>Unten in der Meldung auf „Öffnen“ tippen, oder die Datei „Schnurrfeld.apk“ im Ordner „Downloads“ antippen.</small></li>
+    <li><strong>Erlauben</strong><small>Android zeigt „Aus Sicherheitsgründen darf dein Handy keine unbekannten Apps installieren“. Auf „Einstellungen“ tippen und den Schalter „Aus dieser Quelle zulassen“ einschalten (je nach Handy heißt er „Installation unbekannter Apps zulassen“).</small></li>
+    <li><strong>Zurück und installieren</strong><small>Mit der Zurück-Taste zur Installation gehen und „Installieren“ bestätigen. Zeigt Android eine Warnung von Play Protect, tippe auf „Weitere Details“ und dann auf „Trotzdem installieren“. Fertig.</small></li>
+  </ol>
+  <p class="note">Die genauen Wörter unterscheiden sich je nach Hersteller und Android-Version. Wenn du es nicht findest: Einstellungen öffnen, nach „unbekannte Apps“ suchen und den Browser, mit dem du heruntergeladen hast, freigeben. Wenn du magst, kannst du den Schalter danach wieder ausschalten; spätere Updates meldet und installiert die App selbst.</p>
+  <a class="back" href="./">Zurück zum Download</a>
+</main>
+</body>
+</html>
